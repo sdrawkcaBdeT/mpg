@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B — The Night Forecourt · mpg.cashbaggins.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Saira+Condensed:wght@500;600;700&family=Saira:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#0c1016; --panel:#111722; --panel-2:#0f141d;
+    --line:#232c3a; --ink:#dfe6ef; --ink-soft:#93a0b2; --ink-faint:#5e6b7e;
+    --sodium:#f0a03c;             /* identity: sodium-vapor glow (text/chrome) */
+    --civ:#c17b1f; --lex:#5b8ed6; /* chart series — validated vs #0c1016 */
+    --font-display:"Orbitron",sans-serif;
+    --font-label:"Saira Condensed",sans-serif;
+    --font-body:"Saira",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1100px 500px at 50% -80px,#141b28 0%,var(--asphalt) 60%);color:var(--ink);
+       font-family:var(--font-body);font-size:15.5px;line-height:1.6;padding:44px 16px 70px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{text-align:center;margin-bottom:44px}
+  .eyebrow{font-family:var(--font-label);font-weight:600;text-transform:uppercase;letter-spacing:.4em;font-size:11.5px;color:var(--ink-soft)}
+  /* the sign — the motif */
+  .sign{display:inline-block;margin:20px auto 0;border:2px solid var(--line);outline:1px solid var(--line);outline-offset:5px;
+        background:linear-gradient(180deg,#131a26,#0e131c);padding:26px 44px 20px;min-width:340px}
+  .sign h1{font-family:var(--font-display);font-weight:800;font-size:clamp(44px,8vw,72px);letter-spacing:.12em;
+           color:var(--sodium);text-shadow:0 0 22px rgba(240,160,60,.45),0 0 3px rgba(240,160,60,.8)}
+  .sign .sub{font-family:var(--font-label);font-weight:600;text-transform:uppercase;letter-spacing:.5em;font-size:11px;color:var(--ink-soft);margin-top:6px}
+  .pricerows{max-width:420px;margin:22px auto 0;font-variant-numeric:tabular-nums}
+  .pricerow{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--line);background:var(--panel-2);
+            padding:9px 16px;margin-top:8px}
+  .pricerow .k{font-family:var(--font-label);font-weight:600;text-transform:uppercase;letter-spacing:.3em;font-size:11.5px;color:var(--ink-soft)}
+  .pricerow .v{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--sodium);text-shadow:0 0 14px rgba(240,160,60,.35)}
+  .lede{max-width:62ch;margin:34px auto 0;text-align:center;color:var(--ink-soft)}
+  .lede em{color:var(--ink);font-style:normal}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:40px 0 8px;font-variant-numeric:tabular-nums}
+  .tile{border:1px solid var(--line);background:var(--panel);padding:14px 14px 12px;text-align:center}
+  .tile .v{font-family:var(--font-display);font-weight:600;font-size:21px;color:var(--ink)}
+  .tile .k{font-family:var(--font-label);font-weight:600;text-transform:uppercase;letter-spacing:.24em;font-size:10px;color:var(--ink-faint);margin-top:6px}
+  section{margin-top:46px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+  .sec-head h2{font-family:var(--font-label);font-weight:700;text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--ink)}
+  .sec-head .note{font-family:var(--font-label);font-size:11.5px;color:var(--ink-faint);letter-spacing:.12em;text-transform:uppercase}
+  .panel{border:1px solid var(--line);background:var(--panel);padding:18px 18px 14px}
+  .legend{display:flex;gap:22px;font-family:var(--font-label);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:8px}
+  .chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .chart-svg{width:100%;height:auto;display:block}
+  .chart-svg .grid{stroke:#1b2330;stroke-width:1;shape-rendering:crispEdges}
+  .chart-svg .tick{font-family:var(--font-label);font-size:11px;fill:var(--ink-faint);letter-spacing:.08em}
+  .chart-svg .dots-lex circle{fill:var(--lex);opacity:.35}
+  .chart-svg .dots-civ circle{fill:var(--civ);opacity:.4}
+  .chart-svg .med{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .chart-svg .med.lex{stroke:var(--lex)}
+  .chart-svg .med.civ{stroke:var(--civ)}
+  .chart-svg .seam{stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:2 4}
+  .chart-svg .seam-t{font-family:var(--font-label);font-weight:600;font-size:10.5px;fill:var(--ink-soft);letter-spacing:.18em}
+  .chart-svg .era{font-family:var(--font-label);font-weight:700;font-size:11px;letter-spacing:.14em}
+  .chart-svg .era.lex{fill:var(--lex)} .chart-svg .era.civ{fill:var(--sodium)}
+  .caption{font-family:var(--font-label);font-size:11.5px;color:var(--ink-faint);margin-top:10px;letter-spacing:.08em}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px}
+  th{font-family:var(--font-label);font-weight:600;text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;color:var(--ink-faint);text-align:right;padding:0 6px 8px}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;color:var(--ink)}
+  td .mo{color:var(--ink-faint)}
+  .newfill{display:inline-block;margin-top:18px;font-family:var(--font-label);font-weight:700;text-transform:uppercase;letter-spacing:.3em;font-size:12.5px;
+           color:var(--sodium);border:1px solid var(--sodium);padding:12px 26px;text-decoration:none;
+           box-shadow:0 0 18px rgba(240,160,60,.18),inset 0 0 12px rgba(240,160,60,.08)}
+  footer{margin-top:56px;text-align:center;font-family:var(--font-label);color:var(--ink-faint);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+  .annot{max-width:980px;margin:26px auto 0;font-family:var(--font-label);font-size:11.5px;color:#4d5868;text-transform:uppercase;letter-spacing:.14em;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Fuel logged since August 2016 · self-serve</p>
+    <div class="sign">
+      <h1>MPG</h1>
+      <p class="sub">cash · baggins · fuel</p>
+    </div>
+    <div class="pricerows">
+      <div class="pricerow"><span class="k">Lifetime</span><span class="v">22.9</span></div>
+      <div class="pricerow"><span class="k">The Civic, now</span><span class="v">31.1</span></div>
+      <div class="pricerow"><span class="k">Per mile</span><span class="v">10.9¢</span></div>
+    </div>
+    <p class="lede">I started writing down fill-ups in August 2016, delivering food for Bitesquad —
+      <em>for tax purposes, initially.</em> The job ended; the habit didn't. Two cars under the same lights:
+      a 2000 Lexus ES 300 that drank through the delivery years, and the 2012 Civic that's still going.</p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="v">74,074</div><div class="k">Miles</div></div>
+    <div class="tile"><div class="v">3,239.7</div><div class="k">Gallons</div></div>
+    <div class="tile"><div class="v">$8,084</div><div class="k">Fuel, nine years</div></div>
+    <div class="tile"><div class="v">270</div><div class="k">Fill-ups</div></div>
+    <div class="tile"><div class="v">$1.36–4.80</div><div class="k">A gallon, as paid</div></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>MPG, every fill-up</h2><span class="note">2016 – 2025 · rolling median over 7 fills</span></div>
+    <div class="panel">
+      <div class="legend">
+        <span><span class="chip" style="background:var(--lex)"></span>Lexus ES 300</span>
+        <span><span class="chip" style="background:var(--civ)"></span>Honda Civic</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 760 300" role="img" aria-label="MPG per fill-up, 2016 to 2025, showing the Lexus era around 13.9 median and the Civic era around 31.1 median">
+        <g class="grid">
+          <line x1="44" x2="746" y1="243.5" y2="243.5"/><line x1="44" x2="746" y1="177.2" y2="177.2"/>
+          <line x1="44" x2="746" y1="110.8" y2="110.8"/><line x1="44" x2="746" y1="44.5" y2="44.5"/>
+        </g>
+        <g class="tick" text-anchor="end">
+          <text x="36" y="247">10</text><text x="36" y="181">20</text><text x="36" y="114">30</text><text x="36" y="48">40</text>
+        </g>
+        <g class="tick" text-anchor="middle">
+          <text x="84.8" y="290">2017</text><text x="165.8" y="290">2018</text><text x="246.7" y="290">2019</text>
+          <text x="327.7" y="290">2020</text><text x="408.9" y="290">2021</text><text x="489.8" y="290">2022</text>
+          <text x="570.8" y="290">2023</text><text x="651.7" y="290">2024</text><text x="732.9" y="290">2025</text>
+        </g>
+        <line class="seam" x1="233.4" x2="233.4" y1="18" y2="270"/>
+        <text class="seam-t" x="239" y="30">NOV 2018 — THE CIVIC ARRIVES</text>
+        <g class="dots-lex"><circle cx="50.9" cy="215.6" r="2.2"/><circle cx="52.0" cy="230.2" r="2.2"/><circle cx="52.4" cy="224.8" r="2.2"/><circle cx="52.7" cy="234.2" r="2.2"/><circle cx="53.5" cy="223.0" r="2.2"/><circle cx="54.4" cy="225.7" r="2.2"/><circle cx="55.3" cy="218.4" r="2.2"/><circle cx="56.0" cy="227.9" r="2.2"/><circle cx="56.4" cy="221.0" r="2.2"/><circle cx="56.9" cy="215.9" r="2.2"/><circle cx="57.3" cy="232.6" r="2.2"/><circle cx="58.2" cy="225.0" r="2.2"/><circle cx="58.6" cy="216.9" r="2.2"/><circle cx="60.0" cy="218.0" r="2.2"/><circle cx="61.3" cy="233.8" r="2.2"/><circle cx="64.0" cy="234.5" r="2.2"/><circle cx="64.8" cy="202.9" r="2.2"/><circle cx="65.7" cy="209.9" r="2.2"/><circle cx="66.0" cy="189.9" r="2.2"/><circle cx="67.3" cy="232.1" r="2.2"/><circle cx="68.8" cy="232.4" r="2.2"/><circle cx="69.5" cy="232.2" r="2.2"/><circle cx="70.6" cy="227.7" r="2.2"/><circle cx="72.4" cy="231.3" r="2.2"/><circle cx="73.7" cy="230.3" r="2.2"/><circle cx="75.3" cy="242.7" r="2.2"/><circle cx="79.0" cy="242.4" r="2.2"/><circle cx="79.9" cy="256.1" r="2.2"/><circle cx="80.6" cy="251.1" r="2.2"/><circle cx="81.0" cy="252.0" r="2.2"/><circle cx="81.0" cy="194.1" r="2.2"/><circle cx="81.3" cy="204.2" r="2.2"/><circle cx="81.3" cy="194.0" r="2.2"/><circle cx="84.6" cy="228.2" r="2.2"/><circle cx="85.3" cy="234.7" r="2.2"/><circle cx="85.5" cy="249.6" r="2.2"/><circle cx="86.8" cy="246.4" r="2.2"/><circle cx="87.3" cy="250.9" r="2.2"/><circle cx="87.5" cy="235.7" r="2.2"/><circle cx="88.4" cy="232.6" r="2.2"/><circle cx="89.0" cy="223.4" r="2.2"/><circle cx="90.1" cy="238.8" r="2.2"/><circle cx="91.2" cy="242.5" r="2.2"/><circle cx="92.4" cy="233.6" r="2.2"/><circle cx="92.8" cy="225.0" r="2.2"/><circle cx="94.6" cy="253.2" r="2.2"/><circle cx="95.5" cy="243.8" r="2.2"/><circle cx="96.1" cy="244.7" r="2.2"/><circle cx="98.1" cy="250.5" r="2.2"/><circle cx="100.1" cy="251.8" r="2.2"/><circle cx="102.1" cy="233.3" r="2.2"/><circle cx="103.2" cy="241.5" r="2.2"/><circle cx="104.1" cy="237.8" r="2.2"/><circle cx="105.0" cy="240.1" r="2.2"/><circle cx="106.3" cy="251.2" r="2.2"/><circle cx="107.7" cy="236.8" r="2.2"/><circle cx="108.1" cy="202.4" r="2.2"/><circle cx="110.3" cy="219.0" r="2.2"/><circle cx="112.1" cy="211.6" r="2.2"/><circle cx="114.1" cy="212.3" r="2.2"/><circle cx="116.8" cy="217.8" r="2.2"/><circle cx="118.7" cy="200.6" r="2.2"/><circle cx="119.9" cy="205.2" r="2.2"/><circle cx="121.0" cy="202.9" r="2.2"/><circle cx="122.1" cy="218.8" r="2.2"/><circle cx="123.0" cy="209.6" r="2.2"/><circle cx="123.8" cy="197.7" r="2.2"/><circle cx="127.2" cy="223.3" r="2.2"/><circle cx="127.6" cy="195.0" r="2.2"/><circle cx="128.5" cy="214.5" r="2.2"/><circle cx="128.9" cy="212.2" r="2.2"/><circle cx="129.6" cy="216.3" r="2.2"/><circle cx="130.3" cy="208.6" r="2.2"/><circle cx="131.2" cy="203.7" r="2.2"/><circle cx="132.3" cy="222.0" r="2.2"/><circle cx="132.5" cy="196.8" r="2.2"/><circle cx="132.9" cy="184.7" r="2.2"/><circle cx="133.4" cy="195.8" r="2.2"/><circle cx="136.0" cy="201.9" r="2.2"/><circle cx="137.2" cy="207.0" r="2.2"/><circle cx="138.0" cy="204.2" r="2.2"/><circle cx="139.6" cy="228.4" r="2.2"/><circle cx="141.6" cy="221.4" r="2.2"/><circle cx="143.4" cy="221.9" r="2.2"/><circle cx="145.1" cy="222.7" r="2.2"/><circle cx="146.3" cy="226.3" r="2.2"/><circle cx="158.2" cy="222.7" r="2.2"/><circle cx="162.2" cy="214.6" r="2.2"/><circle cx="162.9" cy="176.2" r="2.2"/><circle cx="162.9" cy="185.9" r="2.2"/><circle cx="168.0" cy="204.3" r="2.2"/><circle cx="169.8" cy="227.5" r="2.2"/><circle cx="172.0" cy="222.2" r="2.2"/><circle cx="176.0" cy="238.9" r="2.2"/><circle cx="178.0" cy="213.6" r="2.2"/><circle cx="180.6" cy="221.3" r="2.2"/><circle cx="186.8" cy="230.5" r="2.2"/><circle cx="189.5" cy="203.8" r="2.2"/><circle cx="193.3" cy="194.4" r="2.2"/><circle cx="196.4" cy="201.3" r="2.2"/><circle cx="197.5" cy="161.3" r="2.2"/><circle cx="199.9" cy="166.6" r="2.2"/><circle cx="200.8" cy="165.1" r="2.2"/><circle cx="201.7" cy="139.2" r="2.2"/><circle cx="203.3" cy="166.3" r="2.2"/><circle cx="204.4" cy="177.1" r="2.2"/><circle cx="205.5" cy="175.4" r="2.2"/><circle cx="206.8" cy="180.1" r="2.2"/><circle cx="208.1" cy="155.5" r="2.2"/><circle cx="211.2" cy="170.4" r="2.2"/><circle cx="211.7" cy="160.0" r="2.2"/><circle cx="212.8" cy="165.6" r="2.2"/><circle cx="214.1" cy="170.3" r="2.2"/><circle cx="215.0" cy="176.0" r="2.2"/><circle cx="217.4" cy="158.0" r="2.2"/><circle cx="219.2" cy="164.8" r="2.2"/><circle cx="220.8" cy="176.8" r="2.2"/><circle cx="222.1" cy="174.9" r="2.2"/><circle cx="223.7" cy="181.8" r="2.2"/><circle cx="225.7" cy="191.5" r="2.2"/><circle cx="226.3" cy="185.5" r="2.2"/><circle cx="228.1" cy="180.8" r="2.2"/><circle cx="229.6" cy="198.6" r="2.2"/><circle cx="231.4" cy="187.7" r="2.2"/></g>
+        <g class="dots-civ"><circle cx="235.4" cy="133.3" r="2.2"/><circle cx="237.4" cy="108.4" r="2.2"/><circle cx="241.2" cy="101.8" r="2.2"/><circle cx="243.4" cy="104.8" r="2.2"/><circle cx="247.4" cy="102.3" r="2.2"/><circle cx="250.5" cy="133.0" r="2.2"/><circle cx="252.5" cy="111.2" r="2.2"/><circle cx="254.9" cy="143.4" r="2.2"/><circle cx="256.3" cy="136.6" r="2.2"/><circle cx="257.8" cy="109.8" r="2.2"/><circle cx="259.4" cy="117.2" r="2.2"/><circle cx="260.9" cy="106.0" r="2.2"/><circle cx="262.7" cy="91.8" r="2.2"/><circle cx="265.4" cy="94.8" r="2.2"/><circle cx="267.4" cy="79.9" r="2.2"/><circle cx="269.3" cy="87.8" r="2.2"/><circle cx="271.1" cy="92.5" r="2.2"/><circle cx="272.9" cy="61.3" r="2.2"/><circle cx="274.7" cy="76.3" r="2.2"/><circle cx="276.7" cy="68.9" r="2.2"/><circle cx="278.4" cy="71.0" r="2.2"/><circle cx="280.4" cy="62.2" r="2.2"/><circle cx="281.5" cy="83.6" r="2.2"/><circle cx="283.3" cy="69.1" r="2.2"/><circle cx="285.3" cy="80.4" r="2.2"/><circle cx="286.9" cy="58.3" r="2.2"/><circle cx="288.6" cy="102.2" r="2.2"/><circle cx="292.6" cy="74.6" r="2.2"/><circle cx="293.7" cy="83.0" r="2.2"/><circle cx="295.3" cy="89.7" r="2.2"/><circle cx="297.3" cy="96.5" r="2.2"/><circle cx="299.3" cy="80.1" r="2.2"/><circle cx="301.7" cy="94.8" r="2.2"/><circle cx="304.6" cy="96.3" r="2.2"/><circle cx="306.4" cy="95.9" r="2.2"/><circle cx="315.5" cy="106.6" r="2.2"/><circle cx="317.9" cy="107.1" r="2.2"/><circle cx="321.0" cy="112.7" r="2.2"/><circle cx="323.0" cy="113.4" r="2.2"/><circle cx="325.2" cy="119.2" r="2.2"/><circle cx="327.2" cy="95.7" r="2.2"/><circle cx="329.7" cy="113.5" r="2.2"/><circle cx="332.3" cy="98.0" r="2.2"/><circle cx="334.3" cy="99.9" r="2.2"/><circle cx="335.9" cy="106.0" r="2.2"/><circle cx="337.7" cy="121.8" r="2.2"/><circle cx="339.4" cy="108.0" r="2.2"/><circle cx="341.2" cy="92.1" r="2.2"/><circle cx="343.7" cy="108.5" r="2.2"/><circle cx="348.8" cy="130.3" r="2.2"/><circle cx="355.4" cy="128.5" r="2.2"/><circle cx="359.2" cy="102.8" r="2.2"/><circle cx="361.8" cy="93.3" r="2.2"/><circle cx="365.2" cy="110.4" r="2.2"/><circle cx="367.8" cy="98.1" r="2.2"/><circle cx="370.3" cy="66.4" r="2.2"/><circle cx="371.8" cy="86.3" r="2.2"/><circle cx="374.7" cy="101.9" r="2.2"/><circle cx="378.9" cy="85.4" r="2.2"/><circle cx="381.4" cy="94.2" r="2.2"/><circle cx="383.4" cy="85.8" r="2.2"/><circle cx="385.8" cy="83.1" r="2.2"/><circle cx="391.3" cy="93.0" r="2.2"/><circle cx="393.3" cy="85.4" r="2.2"/><circle cx="395.8" cy="103.2" r="2.2"/><circle cx="398.7" cy="95.0" r="2.2"/><circle cx="401.1" cy="97.4" r="2.2"/><circle cx="403.3" cy="93.9" r="2.2"/><circle cx="406.2" cy="106.4" r="2.2"/><circle cx="410.0" cy="125.0" r="2.2"/><circle cx="414.0" cy="134.1" r="2.2"/><circle cx="417.7" cy="125.6" r="2.2"/><circle cx="421.7" cy="136.8" r="2.2"/><circle cx="425.9" cy="107.0" r="2.2"/><circle cx="431.3" cy="80.2" r="2.2"/><circle cx="440.4" cy="108.2" r="2.2"/><circle cx="443.2" cy="85.8" r="2.2"/><circle cx="449.7" cy="85.1" r="2.2"/><circle cx="451.4" cy="88.7" r="2.2"/><circle cx="454.6" cy="95.5" r="2.2"/><circle cx="459.2" cy="97.1" r="2.2"/><circle cx="462.5" cy="115.9" r="2.2"/><circle cx="466.1" cy="139.5" r="2.2"/><circle cx="470.7" cy="147.0" r="2.2"/><circle cx="476.3" cy="135.6" r="2.2"/><circle cx="480.3" cy="131.2" r="2.2"/><circle cx="485.8" cy="140.2" r="2.2"/><circle cx="489.2" cy="139.6" r="2.2"/><circle cx="492.9" cy="143.2" r="2.2"/><circle cx="505.1" cy="116.6" r="2.2"/><circle cx="509.3" cy="119.4" r="2.2"/><circle cx="512.0" cy="99.7" r="2.2"/><circle cx="515.1" cy="103.7" r="2.2"/><circle cx="519.8" cy="106.8" r="2.2"/><circle cx="523.8" cy="120.3" r="2.2"/><circle cx="525.8" cy="95.6" r="2.2"/><circle cx="530.0" cy="82.9" r="2.2"/><circle cx="531.5" cy="90.3" r="2.2"/><circle cx="534.8" cy="131.9" r="2.2"/><circle cx="539.5" cy="108.0" r="2.2"/><circle cx="544.8" cy="91.4" r="2.2"/><circle cx="547.7" cy="113.1" r="2.2"/><circle cx="552.6" cy="104.8" r="2.2"/><circle cx="556.4" cy="116.4" r="2.2"/><circle cx="560.6" cy="119.1" r="2.2"/><circle cx="567.0" cy="124.3" r="2.2"/><circle cx="570.6" cy="127.7" r="2.2"/><circle cx="582.1" cy="128.1" r="2.2"/><circle cx="587.0" cy="133.6" r="2.2"/><circle cx="590.3" cy="103.3" r="2.2"/><circle cx="595.8" cy="132.5" r="2.2"/><circle cx="599.4" cy="103.4" r="2.2"/><circle cx="602.9" cy="115.5" r="2.2"/><circle cx="605.4" cy="99.4" r="2.2"/><circle cx="607.2" cy="105.0" r="2.2"/><circle cx="607.2" cy="25.1" r="2.2"/><circle cx="608.0" cy="49.9" r="2.2"/><circle cx="608.3" cy="24.5" r="2.2"/><circle cx="616.0" cy="112.4" r="2.2"/><circle cx="620.0" cy="104.4" r="2.2"/><circle cx="625.6" cy="109.5" r="2.2"/><circle cx="630.2" cy="88.9" r="2.2"/><circle cx="633.5" cy="93.8" r="2.2"/><circle cx="641.1" cy="100.6" r="2.2"/><circle cx="647.3" cy="128.3" r="2.2"/><circle cx="653.1" cy="112.3" r="2.2"/><circle cx="658.2" cy="127.2" r="2.2"/><circle cx="665.3" cy="120.0" r="2.2"/><circle cx="670.6" cy="96.3" r="2.2"/><circle cx="673.0" cy="107.4" r="2.2"/><circle cx="677.2" cy="101.4" r="2.2"/><circle cx="681.2" cy="116.8" r="2.2"/><circle cx="684.3" cy="98.2" r="2.2"/><circle cx="686.3" cy="96.9" r="2.2"/><circle cx="689.0" cy="113.6" r="2.2"/><circle cx="693.0" cy="107.3" r="2.2"/><circle cx="696.3" cy="96.2" r="2.2"/><circle cx="699.4" cy="112.5" r="2.2"/><circle cx="703.4" cy="106.5" r="2.2"/><circle cx="707.0" cy="107.8" r="2.2"/><circle cx="710.5" cy="96.6" r="2.2"/><circle cx="714.5" cy="108.3" r="2.2"/><circle cx="733.6" cy="126.6" r="2.2"/></g>
+        <polyline class="med lex" points="50.9,227.5 52.0,224.8 52.4,225.2 52.7,224.8 53.5,225.7 54.4,224.8 55.3,223.0 56.0,223.0 56.4,225.0 56.9,221.0 57.3,221.0 58.2,221.0 58.6,225.0 60.0,225.0 61.3,218.0 64.0,216.9 64.8,218.0 65.7,232.1 66.0,232.1 67.3,227.7 68.8,231.3 69.5,231.3 70.6,232.1 72.4,232.2 73.7,232.2 75.3,242.4 79.0,242.7 79.9,242.7 80.6,242.7 81.0,242.4 81.0,228.2 81.3,228.2 81.3,228.2 84.6,228.2 85.3,234.7 85.5,235.7 86.8,235.7 87.3,235.7 87.5,238.8 88.4,238.8 89.0,235.7 90.1,233.6 91.2,233.6 92.4,238.8 92.8,242.5 94.6,243.8 95.5,244.7 96.1,244.7 98.1,244.7 100.1,243.8 102.1,241.5 103.2,241.5 104.1,240.1 105.0,237.8 106.3,237.8 107.7,236.8 108.1,219.0 110.3,217.8 112.1,212.3 114.1,211.6 116.8,211.6 118.7,211.6 119.9,209.6 121.0,205.2 122.1,205.2 123.0,205.2 123.8,209.6 127.2,212.2 127.6,212.2 128.5,212.2 128.9,212.2 129.6,212.2 130.3,212.2 131.2,208.6 132.3,203.7 132.5,201.9 132.9,201.9 133.4,201.9 136.0,201.9 137.2,204.2 138.0,207.0 139.6,221.4 141.6,221.9 143.4,222.7 145.1,222.7 146.3,221.9 158.2,221.9 162.2,214.6 162.9,214.6 162.9,214.6 168.0,214.6 169.8,213.6 172.0,221.3 176.0,222.2 178.0,222.2 180.6,221.3 186.8,213.6 189.5,203.8 193.3,201.3 196.4,194.4 197.5,166.6 199.9,166.3 200.8,166.3 201.7,166.3 203.3,166.6 204.4,166.3 205.5,170.4 206.8,170.4 208.1,170.4 211.2,170.3 211.7,170.3 212.8,165.6 214.1,165.6 215.0,165.6 217.4,170.3 219.2,174.9 220.8,176.0 222.1,176.8 223.7,180.8 225.7,181.8 226.3,185.5 228.1,186.6 229.6,187.7 231.4,186.6"/>
+        <polyline class="med civ" points="235.4,106.6 237.4,104.8 241.2,106.6 243.4,108.4 247.4,108.4 250.5,111.2 252.5,111.2 254.9,117.2 256.3,117.2 257.8,111.2 259.4,109.8 260.9,106.0 262.7,94.8 265.4,92.5 267.4,91.8 269.3,87.8 271.1,79.9 272.9,76.3 274.7,71.0 276.7,71.0 278.4,69.1 280.4,71.0 281.5,69.1 283.3,71.0 285.3,74.6 286.9,80.4 288.6,80.4 292.6,83.0 293.7,83.0 295.3,89.7 297.3,89.7 299.3,94.8 301.7,95.9 304.6,96.3 306.4,96.3 315.5,106.6 317.9,107.1 321.0,107.1 323.0,112.7 325.2,112.7 327.2,112.7 329.7,106.0 332.3,106.0 334.3,106.0 335.9,106.0 337.7,106.0 339.4,108.0 341.2,108.5 343.7,108.5 348.8,108.0 355.4,108.5 359.2,108.5 361.8,102.8 365.2,98.1 367.8,98.1 370.3,93.3 371.8,94.2 374.7,86.3 378.9,85.8 381.4,86.3 383.4,85.8 385.8,85.8 391.3,93.0 393.3,93.0 395.8,93.9 398.7,95.0 401.1,97.4 403.3,103.2 406.2,106.4 410.0,125.0 414.0,125.0 417.7,125.0 421.7,125.0 425.9,108.2 431.3,107.0 440.4,88.7 443.2,88.7 449.7,88.7 451.4,95.5 454.6,95.5 459.2,97.1 462.5,115.9 466.1,131.2 470.7,135.6 476.3,139.5 480.3,139.6 485.8,139.6 489.2,135.6 492.9,131.2 505.1,119.4 509.3,116.6 512.0,116.6 515.1,106.8 519.8,103.7 523.8,99.7 525.8,103.7 530.0,106.8 531.5,95.6 534.8,95.6 539.5,104.8 544.8,108.0 547.7,113.1 552.6,113.1 556.4,116.4 560.6,119.1 567.0,124.3 570.6,124.3 582.1,127.7 587.0,127.7 590.3,127.7 595.8,115.5 599.4,105.0 602.9,103.4 605.4,103.4 607.2,99.4 607.2,99.4 608.0,99.4 608.3,104.4 616.0,88.9 620.0,93.8 625.6,100.6 630.2,104.4 633.5,104.4 641.1,109.5 647.3,112.3 653.1,112.3 658.2,112.3 665.3,112.3 670.6,112.3 673.0,107.4 677.2,101.4 681.2,101.4 684.3,107.3 686.3,101.4 689.0,107.3 693.0,106.5 696.3,107.3 699.4,107.3 703.4,107.3 707.0,107.8 710.5,108.0 714.5,107.8 733.6,108.0"/>
+        <text class="era lex" x="52" y="264">LEXUS ES 300 · 13.9 MEDIAN</text>
+        <text class="era civ" x="430" y="52">CIVIC · 31.1 MEDIAN</text>
+      </svg>
+      <p class="caption">Hover crosshair + tooltip ship in the build. The delivery years are the low road; the Civic is the high one.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Recent fill-ups</h2><span class="note">resting since Jan 2025 — resuming here</span></div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Date</th><th>Miles</th><th>Gal</th><th>$/gal</th><th>MPG</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mo">Jan</span> 4 2025</td><td>298.0</td><td>10.785</td><td>2.99</td><td>27.6</td><td>$32.25</td></tr>
+          <tr><td><span class="mo">Oct</span> 10 2024</td><td>345.7</td><td>11.380</td><td>3.199</td><td>30.4</td><td>$36.40</td></tr>
+          <tr><td><span class="mo">Sep</span> 22 2024</td><td>356.8</td><td>11.100</td><td>3.099</td><td>32.1</td><td>$34.40</td></tr>
+          <tr><td><span class="mo">Sep</span> 6 2024</td><td>346.3</td><td>11.367</td><td>3.199</td><td>30.5</td><td>$36.36</td></tr>
+          <tr><td><span class="mo">Aug</span> 21 2024</td><td>313.7</td><td>10.234</td><td>3.299</td><td>30.7</td><td>$33.76</td></tr>
+        </tbody>
+      </table>
+      <a class="newfill" href="#">+ New fill-up</a>
+    </div>
+  </section>
+
+  <footer>The forecourt is open · since 2016 — in rotation</footer>
+</div>
+<p class="annot">Direction B · “The gas-station price sign, glowing over the highway at night.” · Orbitron / Saira Condensed / Saira · accent #f0a03c sodium on asphalt #0c1016 · motif: the framed sign + stacked price rows</p>
+</body>
+</html>
