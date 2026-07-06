@@ -4,9 +4,18 @@ A fuel/MPG tracker: fill-up entry plus analysis charts, migrated from `data/raw/
 ("the ol' bitesquad sheet"). Read `D:\dev\design-doctrine.md` before touching any UI, and
 `D:\dev\site-playbook.md` for the family stack/deploy/auth conventions this repo follows.
 
-**Status:** pre-build. Data profiled, decisions locked (below). Round-two design directions
-are pitched in `design/directions/` (A revised, D, E; B and C set aside). Do not build before
-Ted picks one.
+**Status:** v1 built and verified locally (2026-07-06); awaiting first NAS deploy. FastAPI +
+async SQLAlchemy + React/Vite in the family shape (pool-tracker's skeleton; deliberate
+deviation from playbook §2: `create_all` on startup instead of Alembic, adopt Alembic at the
+first schema change). Importer verified against the workbook: 268 fills (2 dash-only
+readings, 1 miles-only fill with gallons unrecorded on 2022-02-24, typo corrected, combined
+tanks flagged, 2 empty rows skipped, all reported), 11 repairs, 2 vehicles. Lifetime MPG
+computes as 22.8 (paired miles over paired gallons); the sheet's 22.86 mixed one unpaired
+trip into the numerator. E2E exercised: owner login, create with money-trio derivation,
+edit, delete, 401 on unauthenticated writes, both pages screenshot-verified. Date strings
+parse via `parseDate` (local midnight); never `new Date("YYYY-MM-DD")`, it shifts a day.
+The design pitch archive stays in `design/directions/`; the shipped exhibit page is
+`ui/vite-project/public/bitesquad-shifts.html`.
 
 ## Subject and voice
 
