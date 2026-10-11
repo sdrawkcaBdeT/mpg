@@ -1,8 +1,8 @@
 # MPG - fuel log for mpg.cashbaggins.dev
 
 A fuel/MPG tracker: fill-up entry plus analysis charts, migrated from `data/raw/for car use.xlsx`
-("the ol' bitesquad sheet"). Read `D:\dev\design-doctrine.md` before touching any UI, and
-`D:\dev\site-playbook.md` for the family stack/deploy/auth conventions this repo follows.
+("the ol' bitesquad sheet"). Read [design doctrine](https://github.com/CashBaggins/cashbaggins-dev/blob/main/docs/design-doctrine.md) before touching any UI, and
+[site playbook](https://github.com/CashBaggins/cashbaggins-dev/blob/main/docs/site-playbook.md) for the family stack/deploy/auth conventions this repo follows.
 
 **Status:** v1 built and verified locally (2026-07-06); awaiting first NAS deploy. FastAPI +
 async SQLAlchemy + React/Vite in the family shape (pool-tracker's skeleton; deliberate

@@ -37,10 +37,17 @@ One-time: clone on the NAS at `/volume1/python_projects/mpg`, map `Z:\mpg`, copy
 `.env.example` to `.env` there and fill it, create the Cloudflare tunnel with public
 hostname `mpg.cashbaggins.dev -> http://app:8000`. Every deploy after: push to
 `main`, then `./deploy.sh` from Git Bash. The script ships `origin/main`, not the
-working tree. Full conventions: `D:\dev\site-playbook.md`.
+working tree. Full conventions: [shared site playbook](https://github.com/CashBaggins/cashbaggins-dev/blob/main/docs/site-playbook.md).
 
 ## Data
 
 Two vehicles: 2000 Lexus ES 300 (through Oct 2018) and 2012 Honda Civic (Nov 2018
 on). Every import-time correction is recorded in the fill's notes and the import
 report. Design directions and the pitch archive live in `design/directions/`.
+
+## Shared maintainer references
+
+The private [CashBaggins handbook](https://github.com/CashBaggins/cashbaggins-dev/blob/main/docs/README.md) is the shared reference
+for computer and NAS locations, deployment conventions, account adoption and
+design guidance. Keep this project's specific build, deployment and recovery
+procedures in this repository; consult the handbook before changing shared paths.
